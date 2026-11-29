@@ -1,0 +1,13 @@
+body { font-family: sans-serif; line-height: 1.4; margin: 0; }
+main { max-width: 36rem; margin: 0 auto; padding: 1rem; }
+.seq { font-size: 1.6rem; font-weight: bold; }
+button { font-size: 1.1rem; padding: 0.5rem 1rem; }
+#main { width: 100%; padding: 1.5rem; }
+label { display: block; }
+select, input { display: block; margin-top: 0.2rem; font-size: 1rem; }
+svg { max-width: 100%; height: auto; }
+#time { font-size: 2.5rem; font-weight: bold; }
+#main { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#main.hold { background: #f66; }
+#main.ready { background: #6c6; }
+#main.run { background: #fd4; }

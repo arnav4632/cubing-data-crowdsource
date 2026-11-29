@@ -14,7 +14,7 @@ function doPost(e) {
     const t = ss.getSheetByName('trials');
     (d.trials || []).slice(0, 100).forEach(r => {
       if (/^[UDRLFB][2']?( [UDRLFB][2']?)*$/.test(r.seq) && r.exec_ms > 100 && r.exec_ms < 120000)
-        t.appendRow([new Date(), d.id, r.i, r.seq, r.anchor, r.study_ms, r.exec_ms, r.mistake, r.warmup]);
+        t.appendRow([new Date(), d.id, r.i, r.seq, r.anchor, r.study_ms, r.exec_ms, r.mistake, r.warmup, clean(r.seq_type)]);
     });
     return ContentService.createTextOutput('ok');
   } finally {

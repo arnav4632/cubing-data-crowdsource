@@ -12,8 +12,8 @@ function show(name) { for (const s of ['intro','trial','survey','reset','end']) 
 function setMain(cls, text) { $('main').className = cls; $('main').textContent = text; }
 
 function nextScramble() {
-  const a = sched[i];
-  cur = { i: i + 1, seq: a || randomSeq(), anchor: a ? 1 : 0 };
+    const a = sched[i], t = a ? SEQ_TYPES[0] : pickType();
+    cur = { i: i + 1, seq: a || randomSeq(Math.random, t[1]), anchor: a ? 1 : 0, seq_type: t[0] };
   applyMoves(cube, cur.seq);
   $('count').textContent = `Scramble ${i + 1} of ${CONFIG.TARGET} (more is welcome)`;
   $('seq').textContent = cur.seq;

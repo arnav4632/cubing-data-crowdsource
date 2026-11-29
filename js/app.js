@@ -1,8 +1,12 @@
 const $ = id => document.getElementById(id);
-const pid = Math.random().toString(36).slice(2, 10).padEnd(8, '0');
+const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+             set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+let pid = ls.get('cubeId');
+if (!/^[a-z0-9]{8}$/.test(pid || '')) pid = Math.random().toString(36).slice(2, 10).padEnd(8, '0');
+ls.set('cubeId', pid);
 const HOLD_MS = 300, START_TEXT = 'Hold Space (or hold here), release to start';
 let cube = solvedCube(), sched = makeSchedule();
-let i = 0, st = 'idle', shownAt, t0, studyMs, readyTimer, cur, trials = [], sent = 0, surveyDone = false, needSolve = false;
+let i = 0, st = 'idle', shownAt, t0, studyMs, readyTimer, cur, trials = [], sent = 0, surveyDone = ls.get('cubeSurveyed') === '1', needSolve = false;
 
 function show(name) { for (const s of ['intro','trial','survey','reset','end']) $(s).hidden = s !== name; }
 function setMain(cls, text) { $('main').className = cls; $('main').textContent = text; }
@@ -18,7 +22,7 @@ function nextScramble() {
   $('after').hidden = true;
   $('main').hidden = false;
   setMain('', START_TEXT);
-  $('finish').hidden = i < CONFIG.SURVEY_AT;
+  $('finish').hidden = i < CONFIG.SURVEY_AT && !surveyDone;
   st = 'study';
   shownAt = performance.now();
 }
@@ -99,6 +103,7 @@ $('bad').onclick = () => record(true);
 $('form').onsubmit = e => {
   e.preventDefault();
   surveyDone = true;
+  ls.set('cubeSurveyed', '1');
   flush(Object.fromEntries(new FormData($('form'))));
   proceed();
 };

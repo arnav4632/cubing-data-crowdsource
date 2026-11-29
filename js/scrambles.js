@@ -19,7 +19,7 @@ function mulberry32(a) {
 }
 
 function randomSeq(rand = Math.random, faces = ORD) {
-    const n = 6 + Math.floor(rand() * 16), out = [];
+    const n = 4 + Math.floor(rand() * 18), out = [];
     let last = null;
     while (out.length < n) {
         const f = faces[Math.floor(rand() * faces.length)];
